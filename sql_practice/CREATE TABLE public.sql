@@ -1,0 +1,20 @@
+CREATE TABLE public.job_postings_fact (
+	job_id int4 NOT NULL,
+	company_id int4 NULL,
+	job_title_short varchar(255) NULL,
+	job_title text NULL,
+	job_location text NULL,
+	job_via text NULL,
+	job_schedule_type text NULL,
+	job_work_from_home bool NULL,
+	search_location text NULL,
+	job_posted_date timestamp(6) NULL,
+	job_no_degree_mention bool NULL,
+	job_health_insurance bool NULL,
+	job_country text NULL,
+	salary_rate text NULL,
+	salary_year_avg numeric(, ) NULL,
+	salary_hour_avg numeric(, ) NULL,
+	CONSTRAINT job_postings_fact_pkey PRIMARY KEY (job_id),
+	CONSTRAINT job_postings_fact_company_id_fkey FOREIGN KEY (company_id) REFERENCES company_dim(company_id)
+)
